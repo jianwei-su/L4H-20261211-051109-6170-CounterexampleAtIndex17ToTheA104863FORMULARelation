@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $z_1=10$, $z_2=30$ and $z_{n+2}=\\lfloor\\sqrt{z_n^2+z_{n+1}^2}\\rfloor$ (A104863). It is not true that $z_n=z_{n-2}+z_{n-4}+1$ for all $n\\ge17$: at $n=17$, $z_{17}=935$ while $z_{15}+z_{13}+1=578+358+1=937$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- two-term floor norm recurrence z_{n+2} = floor sqrt(z_n^2 + z_{n+1}^2) with initial pair (a, b),\n-- zero-indexed (zero-indexed z j is the source's z_{j+1})\ndef IsFloorNorm2 (a b : ℕ) (z : ℕ → ℕ) : Prop :=\n  z 0 = a ∧ z 1 = b ∧\n    ∀ n, ((z (n + 2) : ℕ) : ℤ) = ⌊Real.sqrt ((z n : ℝ) ^ 2 + (z (n + 1) : ℝ) ^ 2)⌋\n\n-- The A104863 formula z_n = z_{n-2} + z_{n-4} + 1 for all n ≥ 17 (source indexing, seed (10,30))\n-- is false: it fails at n = 17 (z_17 = 935, z_15 + z_13 + 1 = 937).\ndef wishpool_target_prop : Prop :=\n  (∃ z : ℕ → ℕ, IsFloorNorm2 10 30 z) ∧\n  ∀ z : ℕ → ℕ, IsFloorNorm2 10 30 z →\n    ¬ (∀ n : ℕ, (z (n + 16) : ℤ) = (z (n + 14) : ℤ) + (z (n + 12) : ℤ) + 1)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-51d3a00ab8f9a5cd8d672cc63584eae2d0c15613",
+  "reading": {
+    "en": {
+      "contribution": "A direct computation of 17 terms of the sequence gives 358 for the term of index 13, 578 for the term of index 15 and 935 for the term of index 17, so the formula fails already at its first index 17. This does not refute Roldán's different conjecture that a term minus the terms two and four places earlier has absolute value at most one.",
+      "credit": "The counterexample is by Haobo Ma and Wenlin Zhang. It corrects the OEIS FORMULA field of A104863.",
+      "motivation": "The OEIS FORMULA field for A104863 asserts the exact relation that, from index 17 on, each term equals the sum of the terms two and four places earlier plus one. Since the true difference between a term and the sum of the terms two and four places earlier is only bounded, one should check whether the displayed unit offset holds.",
+      "statement": "Let $z_1=10$, $z_2=30$ and $z_{n+2}=\\lfloor\\sqrt{z_n^2+z_{n+1}^2}\\rfloor$ (A104863). It is not true that $z_n=z_{n-2}+z_{n-4}+1$ for all $n\\ge17$: at $n=17$, $z_{17}=935$ while $z_{15}+z_{13}+1=578+358+1=937$.",
+      "title": "Counterexample at index 17 to the A104863 FORMULA relation"
+    },
+    "zh": {
+      "contribution": "直接计算该序列的 17 项，得下标 13 的项为 358，下标 15 的项为 578，下标 17 的项为 935，因此公式在其首个下标 17 处就已失效。这并不否定 Roldán 的另一个猜想，即每一项减去往前第二项与往前第四项后的绝对值至多为一。",
+      "credit": "反例由 Haobo Ma 与 Wenlin Zhang 给出，纠正了 A104863 的 OEIS FORMULA 栏。",
+      "motivation": "A104863 的 OEIS FORMULA 栏声称如下精确关系：从下标 17 起，每一项等于往前第二项与往前第四项之和再加一。由于一项与往前第二项、第四项之和的真实差只是有界的，需要检验所给的单位偏移是否成立。",
+      "statement": "设 $z_1=10$，$z_2=30$，$z_{n+2}=\\lfloor\\sqrt{z_n^2+z_{n+1}^2}\\rfloor$（A104863）。并非对所有 $n\\ge17$ 都有 $z_n=z_{n-2}+z_{n-4}+1$：在 $n=17$ 处，$z_{17}=935$，而 $z_{15}+z_{13}+1=578+358+1=937$。",
+      "title": "A104863 的 FORMULA 关系式在下标 17 处的反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-051109-6170-CounterexampleAtIndex17ToTheA104863FORMULARelation",
+  "review_scope": {
+    "boundary_cases": "n=17 is the first index considered and already fails.",
+    "correspondence": {
+      "conclusion": "Not (for all n>=17, z_n=z_{n-2}+z_{n-4}+1); concretely it fails at n=17.",
+      "correspondence": "IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "definitions": "Two-term floor recurrence z_{n+2}=floor sqrt(z_n^2+z_{n+1}^2) with z_1=10, z_2=30 (A104863).",
+      "hypotheses": "Seed (10,30), floor rounding.",
+      "reviewer": "site-review-wKkQLJ1QAluGSq4nhn0wQkrJed2C2GFLRvb9i9E_DoE",
+      "scope": "Original curated target direct-b14c05053e755b0508ea777a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $z_1=10$, $z_2=30$ and $z_{n+2}=\\lfloor\\sqrt{z_n^2+z_{n+1}^2}\\rfloor$ (A104863). It is not true that $z_n=z_{n-2}+z_{n-4}+1$ for all $n\\ge17$: at $n=17$, $z_{17}=935$ while $z_{15}+z_{13}+1=578+358+1=937$."
+    },
+    "dependencies": "Direct computation of 17 terms.",
+    "domains": "z:ℕ→ℕ.",
+    "nonvacuity": "The sequence exists (stated as first conjunct); source values z_13=358, z_15=578, z_17=935.",
+    "preparer": "site-publication-51d3a00ab8f9a5cd8d672cc63584eae2d0c15613",
+    "reviewer": "site-review-wKkQLJ1QAluGSq4nhn0wQkrJed2C2GFLRvb9i9E_DoE",
+    "source_sha256": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d",
+    "target_digest": "e1752c98c4f03505f3b0cef71059443f4dd8c9b1ddbc6aefcdc3178bd33310bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 1009–1010",
+    "path": "README.md",
+    "prior_credit": "The counterexample is by Haobo Ma and Wenlin Zhang. It corrects the OEIS FORMULA field of A104863.",
+    "revision": "51d3a00ab8f9a5cd8d672cc63584eae2d0c15613",
+    "sha256": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d"
+  },
+  "source_digest": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d",
+  "sources": {
+    "README.md": {
+      "sha256": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- two-term floor norm recurrence z_{n+2} = floor sqrt(z_n^2 + z_{n+1}^2) with initial pair (a, b),\n-- zero-indexed (zero-indexed z j is the source's z_{j+1})\ndef IsFloorNorm2 (a b : ℕ) (z : ℕ → ℕ) : Prop :=\n  z 0 = a ∧ z 1 = b ∧\n    ∀ n, ((z (n + 2) : ℕ) : ℤ) = ⌊Real.sqrt ((z n : ℝ) ^ 2 + (z (n + 1) : ℝ) ^ 2)⌋\n\n-- The A104863 formula z_n = z_{n-2} + z_{n-4} + 1 for all n ≥ 17 (source indexing, seed (10,30))\n-- is false: it fails at n = 17 (z_17 = 935, z_15 + z_13 + 1 = 937).\ndef wishpool_target_prop : Prop :=\n  (∃ z : ℕ → ℕ, IsFloorNorm2 10 30 z) ∧\n  ∀ z : ℕ → ℕ, IsFloorNorm2 10 30 z →\n    ¬ (∀ n : ℕ, (z (n + 16) : ℤ) = (z (n + 14) : ℤ) + (z (n + 12) : ℤ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "e1752c98c4f03505f3b0cef71059443f4dd8c9b1ddbc6aefcdc3178bd33310bc"
+  },
+  "target_id": "proposition"
+}
