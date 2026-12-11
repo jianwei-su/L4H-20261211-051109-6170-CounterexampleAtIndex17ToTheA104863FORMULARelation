@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=17 is the first index considered and already fails.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "clause": "curated-target",
+      "conclusion": "Not (for all n>=17, z_n=z_{n-2}+z_{n-4}+1); concretely it fails at n=17.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "definitions": "Two-term floor recurrence z_{n+2}=floor sqrt(z_n^2+z_{n+1}^2) with z_1=10, z_2=30 (A104863).\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "dependencies": "Direct computation of 17 terms.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "hypotheses": "Seed (10,30), floor rounding.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "nonvacuity": "The sequence exists (stated as first conjunct); source values z_13=358, z_15=578, z_17=935.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "quantifiers": "For the (existing) sequence with seed (10,30), the formula does not hold for all n>=17.\n\nRetained upstream correspondence argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+      "scope_and_credit": "Original curated target direct-b14c05053e755b0508ea777a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. The counterexample is by Haobo Ma and Wenlin Zhang. It corrects the OEIS FORMULA field of A104863.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9149e0a35bac3fcf518ee0403d20ec875a460a49efffed40fb05bacc011dc38f",
+  "repository": "lean4human/L4H-20261211-051109-6170-CounterexampleAtIndex17ToTheA104863FORMULARelation",
+  "reviewer_operation": "site-review-wKkQLJ1QAluGSq4nhn0wQkrJed2C2GFLRvb9i9E_DoE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 7ea1d4b5561fbbe20736382d6615dba2f8cb0817 prepared-batch/bernath-a400645-consecutive-ratio.json, original source 23de23a646ef87f6cc28494851b6c56a6d3b64a3 at quote_1: bytes 42654..42756 sha256 d87f42ae69582efdfb7ebe74cd23dedfdda549bafd03c863246c40f1486224e3, Target e1752c98c4f03505f3b0cef71059443f4dd8c9b1ddbc6aefcdc3178bd33310bc. Upstream audit f9da822969dbd84384d8117603dfb081ac2af363ab1982f5f8438eb3a7718b27. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937). The reading notes state the published plain-language wording of the curated motivation, contribution and credit; statements, Target and audit are unchanged.",
+  "source_digest": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d",
+  "target_id": "proposition"
+}
