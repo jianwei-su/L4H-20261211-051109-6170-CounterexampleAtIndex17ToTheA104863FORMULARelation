@@ -24,6 +24,30 @@
           "value": "A104863 的 OEIS FORMULA 栏声称如下精确关系：从下标 17 起，每一项等于往前第二项与往前第四项之和再加一。由于一项与往前第二项、第四项之和的真实差只是有界的，需要检验所给的单位偏移是否成立。\n\n直接计算该序列的 17 项，得下标 13 的项为 358，下标 15 的项为 578，下标 17 的项为 935，因此公式在其首个下标 17 处就已失效。这并不否定 Roldán 的另一个猜想，即每一项减去往前第二项与往前第四项后的绝对值至多为一。"
         }
       },
+      "review": {
+        "boundary_cases": "n=17 is the first index considered and already fails.",
+        "correspondence": {
+          "conclusion": "Not (for all n>=17, z_n=z_{n-2}+z_{n-4}+1); concretely it fails at n=17.",
+          "correspondence": "IsFloorNorm2 10 30 is the zero-indexed A104863 recurrence; source n>=17 with z_n=z(n-1) becomes z(m+16)=z(m+14)+z(m+12)+1 for all m>=0, which is correctly negated, with sequence existence as a first conjunct. Matches the source's refutation (z_17=935 vs 937).",
+          "definitions": "Two-term floor recurrence z_{n+2}=floor sqrt(z_n^2+z_{n+1}^2) with z_1=10, z_2=30 (A104863).",
+          "hypotheses": "Seed (10,30), floor rounding.",
+          "reviewer": "site-review-wKkQLJ1QAluGSq4nhn0wQkrJed2C2GFLRvb9i9E_DoE",
+          "scope": "Original curated target direct-b14c05053e755b0508ea777a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $z_1=10$, $z_2=30$ and $z_{n+2}=\\lfloor\\sqrt{z_n^2+z_{n+1}^2}\\rfloor$ (A104863). It is not true that $z_n=z_{n-2}+z_{n-4}+1$ for all $n\\ge17$: at $n=17$, $z_{17}=935$ while $z_{15}+z_{13}+1=578+358+1=937$."
+        },
+        "dependencies": "Direct computation of 17 terms.",
+        "domains": "z:ℕ→ℕ.",
+        "evidence": {
+          "audit_sha256": "02bc30010c89b008babd7da3058933b322067a2c02eba5808fdf954988cb058a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9149e0a35bac3fcf518ee0403d20ec875a460a49efffed40fb05bacc011dc38f"
+        },
+        "nonvacuity": "The sequence exists (stated as first conjunct); source values z_13=358, z_15=578, z_17=935.",
+        "preparer": "site-publication-51d3a00ab8f9a5cd8d672cc63584eae2d0c15613",
+        "reviewer": "site-review-wKkQLJ1QAluGSq4nhn0wQkrJed2C2GFLRvb9i9E_DoE",
+        "source_sha256": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d",
+        "target_digest": "e1752c98c4f03505f3b0cef71059443f4dd8c9b1ddbc6aefcdc3178bd33310bc"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "51d3a00ab8f9a5cd8d672cc63584eae2d0c15613",
         "sha256": "6e5fbf745d4cbe0358a26b953e1286e71187110e482c4a6e8c75b96a1a25ac6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1752c98c4f03505f3b0cef71059443f4dd8c9b1ddbc6aefcdc3178bd33310bc"
     }
   }
